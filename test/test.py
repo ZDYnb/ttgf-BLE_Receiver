@@ -72,6 +72,7 @@ async def test_debug_outputs(dut):
     
     # Load packet
     packet = load_packet('example_packet')
+    # packet = load_packet('connectable_whitened_37')
     # packet = load_packet('1010101_packet')
     # packet = load_packet('1111111_packet')
     # packet = load_packet('1110101101_packet')
@@ -110,7 +111,8 @@ async def test_debug_outputs(dut):
         'rx_buffer_0': [],
         'state_copy': [],
         'nextState_copy': [],
-        'acc_addr_matched_copy': []
+        'acc_addr_matched_copy': [],
+        'dewhiten_symbol': []
     }
 
     
@@ -118,7 +120,7 @@ async def test_debug_outputs(dut):
     dut._log.info(f"Sending {len(i_samples)} samples...")
 
     # Add pipeline warmup samples
-    warmup_samples = 200
+    warmup_samples = 30
 
     i_samples = np.concatenate([np.zeros(warmup_samples), i_samples, np.zeros(warmup_samples)])
     q_samples = np.concatenate([np.zeros(warmup_samples), q_samples, np.zeros(warmup_samples)])
@@ -153,6 +155,8 @@ async def test_debug_outputs(dut):
         # last 4 bits are dewhitening LFSR state first 4 bits, another 3 bits in uio_out[5:3]
         dewhiten_lfsr = ((uo_val >> 4) & 0x1) #| (((int(dut.uio_out.value) >> 3) & 0x7) << 4)
 
+        dewhitened_symbol = (uo_val >> 5) & 0x1
+
         ena_sync = (int(dut.uio_out.value) >> 6) & 0x1
 
         reset_dewhiten_crc = (int(dut.uio_out.value) >> 7) & 0x1
@@ -180,6 +184,7 @@ async def test_debug_outputs(dut):
         outputs['state_copy'].append(state_copy)
         outputs['nextState_copy'].append(nextState_copy)
         outputs['acc_addr_matched_copy'].append(acc_addr_matched_copy)
+        outputs['dewhiten_symbol'].append(dewhitened_symbol)
 
         
         # # Log symbol clock edges
@@ -207,7 +212,54 @@ async def test_debug_outputs(dut):
             if reset_dewhiten_crc != outputs['reset_dewhiten_crc'][-2]:
                 dut._log.info(f"  RESET DEWHITEN CRC CHANGED to {reset_dewhiten_crc} @ sample {sample_idx}")
 
+        # indicate when symbol clk is high
+        if symbol_clk:
+                dut._log.info(f"  SYMBOL CLK HIGH @ sample {sample_idx}, bit={demod_symbol}")
+
+        # print state, next state, acc_addr_matched, demod symbol, symbol clock, dewhitening LFSR state, dewhitened symbol
+        # dut._log.info(f"  State={state_copy}, NextState={nextState_copy}, AccAddrMatched={acc_addr_matched_copy}, DemodSymbol={demod_symbol}, SymbolCLK={symbol_clk}, DewhitenLFSR={dewhiten_lfsr}, DewhitenSymbol={dewhitened_symbol}")
+                # print the value of lfsr_next_copy
+        # v = dut.user_project.u_top.lfsr_next_copy.value
+        # dut._log.info(f"lfsr_next_copy (bin) = {v.binstr}")
+        # # print current
+        # m = dut.user_project.u_top.dewhiten_lfsr_copy.value
+        # dut._log.info(f"dewhiten_lfsr_copy (bin) = {m.binstr}")
+
+
+        # bits = []
+        # for i in range(6, -1, -1):  # MSB -> LSB
+        #     bit = dut.user_project[f'lfsr_next_copy[{i}]'].value# I see, so we need '[1]' to access the bit, not [i]
+
+        #     bits.append(str(bit))
+
+        # bin_str = "".join(bits)
+        # dut._log.info(f"lfsr_next_copy (bin) = {bin_str}")
        
+
+        # bits = []
+        # for i in range(6, -1, -1):
+        #     bit = dut.user_project[f'dewhiten_lfsr_copy[{i}]'].value
+        #     bits.append(str(bit))
+
+        # bin_str = "".join(bits)
+        # dut._log.info(f"dewhiten_lfsr_copy (bin) = {bin_str}")
+
+        # \u_top/ps.rx_buffer[i] from 31 to 0 u_top/ps.rx_buffer[9]
+        bits = []
+        for i in range(31, -1, -1):
+            if i == 0:
+                bit = dut.user_project['rx_buffer_0'].value
+                bits.append(str(bit))
+            else:
+                bit = dut.user_project[rf'\u_top/ps.rx_buffer[{i}]'].value
+                bits.append(str(bit))
+            # if rxbuffer 0, we append rx_buffer_0 value instead of the bit
+
+        bin_str = "".join(bits)
+        dut._log.info(f"rx_buffer (bin) = {bin_str}")
+        # and do converting binary to tenary
+        rx_buffer_val = int(bin_str, 2) 
+        dut._log.info(f"rx_buffer (int) = {rx_buffer_val}")
     # Save to file and plot
     import csv
     with open('output_capture.csv', 'w', newline='') as f:
@@ -226,7 +278,25 @@ async def test_debug_outputs(dut):
                 outputs['reset_dewhiten_crc'][i],
                 outputs['acc_addr_matched_copy'][i]
             ])
-    dut._log.info("Saved outputs to output_capture.csv")
+
+    # create a seperated csv for print state, next state, acc_addr_matched, demod symbol, symbol clock, dewhitening LFSR state, dewhitened symbol
+    with open('output_capture_detailed.csv', 'w', newline='') as f:
+        writer = csv.writer(f)
+        writer.writerow(['sample', 'state_copy', 'nextState_copy', 'acc_addr_matched_copy', 'demod_symbol', 'symbol_clk', 'dewhiten_lfsr', 'dewhiten_symbol', 'ena_sync', 'reset_dewhiten_crc'])
+        for i in range(len(outputs['sample_idx'])):
+            writer.writerow([
+                outputs['sample_idx'][i],
+                outputs['state_copy'][i],
+                outputs['nextState_copy'][i],
+                outputs['acc_addr_matched_copy'][i],
+                outputs['demod_symbol'][i],
+                outputs['symbol_clk'][i],
+                outputs['dewhiten_lfsr'][i],
+                outputs['dewhiten_symbol'][i],
+                outputs['ena_sync'][i],
+                outputs['reset_dewhiten_crc'][i]
+            ])
+    dut._log.info("Saved outputs to output_capture_detailed.csv")
 
     # Create plots (non-interactive, save to file)
     try:

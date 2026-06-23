@@ -1,0 +1,369 @@
+rm -f results.xml
+"make" -f Makefile results.xml
+make[1]: Entering directory '/home/eric/West_Lab/ttgf-BLE_Receiver/test'
+rm -f results.xml
+COCOTB_TEST_MODULES=test COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog \
+         /usr/bin/vvp -M /home/eric/ttsetup/venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   sim_build/rtl/sim.vvp  -none 
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at /home/eric/ttsetup/venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1770970890
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.0 from /home/eric/ttsetup/venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test.test_debug_outputs (1/1)
+                                                            Test Debug - capture and display all outputs
+     0.00ns INFO     cocotb.tb                          ============================================================
+     0.00ns INFO     cocotb.tb                          TEST: Debug Output Capture
+     0.00ns INFO     cocotb.tb                          ============================================================
+  1812.50ns INFO     cocotb.tb                          Reset complete
+  1812.50ns INFO     cocotb.tb                          Packet: 01010101011010110111110110010001011100011111000100100011011100111100110000110001...
+  1812.50ns INFO     cocotb.tb                          Dewhitened: 0x010000000110100010011001010010011000110111010111111010110000100101000000100000001010000001100000100100001100101011000010101010101011001011001100101000001111111111111111010000000111110111110111000000100111000011100010 (len=216)
+Preamble: 0x55
+Access Address: 0x8e89bed6
+Header:
+	PDU Type: ADV_NONCONN_IND
+	Tx Address: Public
+	Rx Address: Public
+	Payload Length: 22 bytes
+Payload:
+	Advertiser Address: 0x90d7ebb19299
+	3 block(s)
+	Block 1:
+		Block Type: FLAGS
+		BR/EDR Not Supported
+		LE Limited Discoverable Mode
+	Block 2:
+		Block Type: COMPLETE_LOCAL_NAME
+		Name: SCUM3
+	Block 3:
+		Block Type: MANUFACTURER_SPECIFIC_DATA
+		Company ID: 0x02ff
+		Data: 0xbeef
+CRC: 0x0270e2
+	CRC Check Passed
+
+Decoded Packet: 0x20169992b1ebd79002010506095343554d3305ffff02beef
+  1812.50ns INFO     cocotb.tb                          Sending 4096 samples...
+  2249.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 5, bit=0
+  3249.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 21, bit=0
+  4249.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 37, bit=0
+  5312.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 54, bit=0
+  6312.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 70, bit=1
+  7312.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 86, bit=0
+  8312.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 102, bit=1
+  9312.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 118, bit=0
+ 10312.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 134, bit=1
+ 11312.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 150, bit=0
+ 12312.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 166, bit=1
+ 13187.00ns INFO     cocotb.tb                            PREAMBLE DETECTED @ sample 180
+ 13312.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 182, bit=0
+ 13749.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 189, bit=0
+ 14124.50ns INFO     cocotb.tb                            PREAMBLE DETECTED @ sample 195
+ 14687.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 204, bit=1
+ 15687.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 220, bit=1
+ 16687.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 236, bit=0
+ 17687.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 252, bit=1
+ 18624.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 267, bit=0
+ 19624.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 283, bit=1
+ 20624.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 299, bit=1
+ 21624.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 315, bit=0
+ 22624.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 331, bit=1
+ 23624.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 347, bit=1
+ 24562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 362, bit=1
+ 25562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 378, bit=1
+ 26562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 394, bit=1
+ 27562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 410, bit=0
+ 28562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 426, bit=1
+ 29562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 442, bit=1
+ 30562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 458, bit=0
+ 31562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 474, bit=0
+ 32562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 490, bit=1
+ 33562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 506, bit=0
+ 34562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 522, bit=0
+ 35562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 538, bit=0
+ 36562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 554, bit=1
+ 37562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 570, bit=0
+ 38562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 586, bit=1
+ 39562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 602, bit=1
+ 40562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 618, bit=1
+ 41562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 634, bit=0
+ 42562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 650, bit=0
+ 43562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 666, bit=0
+ 44499.50ns INFO     cocotb.tb                            NEXT STATE CHANGED to 1 @ sample 681
+ 44499.50ns INFO     cocotb.tb                            ACC ADDR MATCHED CHANGED to 1 @ sample 681
+ 44562.00ns INFO     cocotb.tb                            STATE CHANGED to 1 @ sample 682
+ 44562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 682, bit=1
+ 45499.50ns INFO     cocotb.tb                            ACC ADDR MATCHED CHANGED to 0 @ sample 697
+ 45499.50ns INFO     cocotb.tb                            RESET DEWHITEN CRC CHANGED to 0 @ sample 697
+ 45562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 698, bit=1
+ 46562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 714, bit=1
+ 47562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 730, bit=1
+ 48562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 746, bit=1
+ 49499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 761, bit=0
+ 50499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 777, bit=0
+ 51499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 793, bit=0
+ 52499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 809, bit=1
+ 53499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 825, bit=0
+ 54499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 841, bit=0
+ 55499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 857, bit=1
+ 56499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 873, bit=0
+ 57499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 889, bit=0
+ 58499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 905, bit=0
+ 59499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 921, bit=1
+ 60499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 937, bit=1
+ 61437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 952, bit=0
+ 62437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 968, bit=1
+ 63437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 984, bit=1
+ 64437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1000, bit=1
+ 65437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1016, bit=0
+ 66437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1032, bit=0
+ 67437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1048, bit=1
+ 68437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1064, bit=1
+ 69437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1080, bit=1
+ 70437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1096, bit=1
+ 71437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1112, bit=0
+ 72437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1128, bit=0
+ 73437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1144, bit=1
+ 74437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1160, bit=1
+ 75437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1176, bit=0
+ 76437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1192, bit=0
+ 77437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1208, bit=0
+ 78437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1224, bit=0
+ 79437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1240, bit=1
+ 80437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1256, bit=1
+ 81437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1272, bit=0
+ 82437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1288, bit=0
+ 83437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1304, bit=0
+ 84499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1321, bit=1
+ 85499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1337, bit=0
+ 86499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1353, bit=0
+ 87499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1369, bit=1
+ 88499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1385, bit=1
+ 89499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1401, bit=0
+ 90499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1417, bit=0
+ 91499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1433, bit=1
+ 92499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1449, bit=0
+ 93499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1465, bit=1
+ 94499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1481, bit=0
+ 95499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1497, bit=0
+ 96499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1513, bit=0
+ 97499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1529, bit=1
+ 98499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1545, bit=1
+ 99437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1560, bit=0
+100437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1576, bit=1
+101437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1592, bit=0
+102437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1608, bit=0
+103437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1624, bit=0
+104437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1640, bit=0
+105437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1656, bit=0
+106437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1672, bit=1
+107437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1688, bit=0
+108437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1704, bit=0
+109437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1720, bit=1
+110437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1736, bit=1
+111437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1752, bit=1
+112437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1768, bit=0
+113437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1784, bit=1
+114437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1800, bit=1
+115437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1816, bit=1
+116437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1832, bit=0
+117437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1848, bit=0
+118437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1864, bit=0
+119437.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1880, bit=0
+120499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1897, bit=0
+121499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1913, bit=1
+122499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1929, bit=1
+123499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1945, bit=0
+124499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1961, bit=0
+125499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1977, bit=0
+126499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 1993, bit=0
+127499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2009, bit=1
+128499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2025, bit=0
+129499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2041, bit=1
+130499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2057, bit=0
+131499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2073, bit=0
+132499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2089, bit=0
+133499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2105, bit=0
+134499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2121, bit=1
+135499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2137, bit=1
+136499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2153, bit=1
+137499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2169, bit=0
+138499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2185, bit=0
+139499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2201, bit=1
+140499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2217, bit=0
+141499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2233, bit=1
+142499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2249, bit=1
+143499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2265, bit=1
+144499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2281, bit=1
+145499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2297, bit=1
+146499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2313, bit=0
+147499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2329, bit=0
+148499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2345, bit=1
+149499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2361, bit=0
+150499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2377, bit=0
+151499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2393, bit=1
+152499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2409, bit=0
+153499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2425, bit=0
+154499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2441, bit=1
+155499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2457, bit=0
+156562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2474, bit=0
+157562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2490, bit=1
+158562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2506, bit=1
+159562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2522, bit=0
+160562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2538, bit=1
+161562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2554, bit=1
+162499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2569, bit=1
+163562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2586, bit=0
+164562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2602, bit=1
+165562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2618, bit=0
+166562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2634, bit=1
+167562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2650, bit=1
+168562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2666, bit=0
+169624.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2683, bit=1
+170624.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2699, bit=1
+171624.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2715, bit=0
+172624.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2731, bit=1
+173624.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2747, bit=1
+174624.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2763, bit=1
+175624.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2779, bit=0
+176562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2794, bit=1
+177562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2810, bit=0
+178562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2826, bit=0
+179562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2842, bit=0
+180562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2858, bit=0
+181562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2874, bit=0
+182562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2890, bit=1
+183562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2906, bit=0
+184562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2922, bit=1
+185562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2938, bit=1
+186562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2954, bit=0
+187562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2970, bit=1
+188562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 2986, bit=1
+189562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3002, bit=0
+190562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3018, bit=1
+191562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3034, bit=1
+192562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3050, bit=1
+193562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3066, bit=0
+194562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3082, bit=1
+195562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3098, bit=0
+196562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3114, bit=1
+197562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3130, bit=1
+198562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3146, bit=1
+199562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3162, bit=1
+200562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3178, bit=1
+201499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3193, bit=0
+202499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3209, bit=1
+203499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3225, bit=0
+204499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3241, bit=0
+205499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3257, bit=1
+206499.50ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3273, bit=0
+207562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3290, bit=0
+208562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3306, bit=0
+209562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3322, bit=0
+210562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3338, bit=1
+211562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3354, bit=1
+212562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3370, bit=0
+213562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3386, bit=1
+214562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3402, bit=0
+215562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3418, bit=0
+216562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3434, bit=0
+217562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3450, bit=1
+218562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3466, bit=0
+219562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3482, bit=1
+220562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3498, bit=0
+221562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3514, bit=1
+222562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3530, bit=0
+223562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3546, bit=1
+224562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3562, bit=1
+225562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3578, bit=0
+226562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3594, bit=0
+227562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3610, bit=0
+228562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3626, bit=1
+229562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3642, bit=1
+230562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3658, bit=1
+231562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3674, bit=1
+232562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3690, bit=0
+233562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3706, bit=1
+234562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3722, bit=1
+235562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3738, bit=0
+236562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3754, bit=0
+237562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3770, bit=0
+238562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3786, bit=1
+239562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3802, bit=0
+240562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3818, bit=1
+241562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3834, bit=1
+242562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3850, bit=1
+243562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3866, bit=1
+244562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3882, bit=1
+245562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3898, bit=0
+246562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3914, bit=1
+247562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3930, bit=1
+248562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3946, bit=0
+249562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3962, bit=1
+250562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3978, bit=0
+251562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 3994, bit=0
+252562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 4010, bit=1
+253562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 4026, bit=1
+254562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 4042, bit=1
+255562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 4058, bit=1
+256562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 4074, bit=1
+257562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 4090, bit=0
+258562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 4106, bit=0
+259562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 4122, bit=1
+260499.50ns INFO     cocotb.tb                            NEXT STATE CHANGED to 0 @ sample 4137
+260562.00ns INFO     cocotb.tb                            STATE CHANGED to 0 @ sample 4138
+260562.00ns INFO     cocotb.tb                            RESET DEWHITEN CRC CHANGED to 1 @ sample 4138
+260562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 4138, bit=0
+260624.50ns INFO     cocotb.tb                            PACKET DETECTED @ sample 4139
+261562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 4154, bit=0
+262562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 4170, bit=0
+263562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 4186, bit=0
+264562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 4202, bit=0
+265562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 4218, bit=0
+266562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 4234, bit=0
+267562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 4250, bit=0
+268562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 4266, bit=0
+269562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 4282, bit=0
+270562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 4298, bit=0
+271562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 4314, bit=0
+272562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 4330, bit=0
+273562.00ns INFO     cocotb.tb                            SYMBOL CLK HIGH @ sample 4346, bit=0
+274124.50ns INFO     cocotb.tb                          Saved outputs to output_capture_detailed.csv
+274124.50ns INFO     cocotb.tb                          Saved plot to output_capture.png
+274124.50ns INFO     cocotb.tb                          
+                                                        SUMMARY:
+274124.50ns INFO     cocotb.tb                            Total samples: 4356
+274124.50ns INFO     cocotb.tb                            Symbol clock edges: 273
+274124.50ns INFO     cocotb.tb                            Recovered bits: 000010101010011010110111110110010001011100011111000100100011011100111100110000110001001100101000110100000100111011100000110000101000011100101111100100100100110111010110110111010000010110110111010111110100100001101000101010110001111011000101111101101001111100100000000000000
+274124.50ns INFO     cocotb.tb                            Original packet: 0101010101101011011111011001000101110001111100010010001101110011110011000011000100110010100011010000010011101110000011000010100001110010111110010010010011011101011011011101000001011011011101011111010010000110100010101011000111101100010111110110100111110010
+274124.50ns INFO     cocotb.tb                            Packet detections: 1
+274124.50ns INFO     cocotb.tb                            Preamble detections: 2
+274124.50ns INFO     cocotb.tb                            Buffer_0 000010101010011010110111110110010001011100010010100110000110100001101000111011101111010000000011111000000010001110010100101001101100011110111100110111010011110100101000111001100001000100001001111101110001001110100110111111010111111000011111000111100101011110100000000000000
+274124.50ns INFO     cocotb.tb                            Symbol periods: [16 16 17 16 16 16 16 16 16 16 16  7 15 16 16 16 15 16 16 16 16 16 15 16
+                                                         16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 15
+                                                         16 16 16 16 16 16 16 16 16 16 16 15 16 16 16 16 16 16 16 16 16 16 16 16
+                                                         16 16 16 16 16 16 16 16 16 16 17 16 16 16 16 16 16 16 16 16 16 16 16 16
+                                                         16 15 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 17 16
+                                                         16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16
+                                                         16 16 16 16 16 16 16 16 16 16 17 16 16 16 16 16 15 17 16 16 16 16 16 17
+                                                         16 16 16 16 16 16 15 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16
+                                                         16 16 16 16 16 16 16 15 16 16 16 16 16 17 16 16 16 16 16 16 16 16 16 16
+                                                         16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16
+                                                         16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16
+                                                         16 16 16 16 16 16 16 16]
+274124.50ns INFO     cocotb.tb                            Average period: 15.96 (expected 16)
+274124.50ns INFO     cocotb.tb                           TEST COMPLETE - Check output_capture.csv for details
+274124.50ns INFO     cocotb.regression                  test.test_debug_outputs passed
+274124.50ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test.test_debug_outputs        PASS      274124.50           1.88     145514.01  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0             274124.50           1.89     145305.76  **
+                                                        **************************************************************************************
+VCD info: dumping is suppressed.
+** VVP Stop(0) **
+** Flushing output streams.
+** Current simulation time is 274124500 ticks.
+make[1]: *** [/home/eric/ttsetup/venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: results.xml] Segmentation fault (core dumped)
+make: *** [/home/eric/ttsetup/venv/lib/python3.12/site-packages/cocotb_tools/makefiles/Makefile.inc:17: sim] Interrupt

@@ -30,9 +30,11 @@ module packet_sniffer #(
     // output logic crc_pass_copy,
 
     // dewhitening LFSR state output for debugging
-    output logic [6:0] dewhiten_lfsfr_copy,
+    output logic [6:0] dewhiten_lfsr_copy,
     output logic reset_dewhiten_crc,
     output logic rx_buffer_0,
+    output logic symbol_out_copy,
+    output logic [6:0] lfsr_next_copy,
 
     input logic [ACC_ADDR_LEN-1:0] acc_addr,
     input logic [5:0] channel
@@ -64,7 +66,7 @@ module packet_sniffer #(
         if (~resetn) begin
             rx_buffer <= 0;
         end else begin
-            rx_buffer <= {rx_buffer[BUFFER_LEN-2:0], state ? dewhitened : symbol_in};
+            rx_buffer <= {rx_buffer[BUFFER_LEN-2:0], state ? dewhitened : symbol_in}; // problematic statement
         end
     end
     
@@ -140,6 +142,7 @@ module packet_sniffer #(
     assign acc_addr_matched_r = acc_addr_matched;
     assign reset_dewhiten_crc = acc_addr_matched | ~state | ~resetn;
 
+    assign symbol_out_copy = dewhitened;
     // Dewhitening
     dewhiten dw (
         .clk(symbol_clk),
@@ -149,7 +152,8 @@ module packet_sniffer #(
         .symbol_out(dewhitened),
         .dewhiten_init(channel),
         .dewhiten_poly(DEWHITEN_POLY),
-        .dewhiten_lfsr_copy(dewhiten_lfsfr_copy)
+        .dewhiten_lfsr_copy(dewhiten_lfsr_copy),
+        .lfsr_next_copy(lfsr_next_copy)
     );
 
     // CRC
@@ -172,26 +176,43 @@ module dewhiten (
     input logic clk, rst, en,
     input logic symbol_in,
     output logic symbol_out,
-    output logic [DEWHITEN_LEN-1:0] dewhiten_lfsr_copy,
-
+    output logic [6:0] dewhiten_lfsr_copy,
+    output logic [6:0] lfsr_next_copy,
     input logic [5:0] dewhiten_init,
     input logic [6:0] dewhiten_poly
-);
+    );
 
     localparam DEWHITEN_LEN = 7;
     logic [DEWHITEN_LEN-1:0] dewhiten_lfsr, lfsr_next;
     assign dewhiten_lfsr_copy = dewhiten_lfsr;
+    assign lfsr_next_copy = lfsr_next;
+
+    logic [DEWHITEN_LEN-1:0] rot, mask;
+    logic b0;
+    integer i;
 
     always_comb begin
-        symbol_out = symbol_in ^ dewhiten_lfsr[0];
-        lfsr_next = {dewhiten_lfsr[0], dewhiten_lfsr[DEWHITEN_LEN-1:1]} ^ ({DEWHITEN_LEN{dewhiten_lfsr[0]}} & dewhiten_poly);
+        b0   = dewhiten_lfsr[0];
+        rot  = {dewhiten_lfsr[0], dewhiten_lfsr[DEWHITEN_LEN-1:1]};
+        mask = {DEWHITEN_LEN{b0}} & dewhiten_poly;
+
+        symbol_out = symbol_in ^ b0;
+
+        for (i = 0; i < DEWHITEN_LEN; i++) begin
+            lfsr_next[i] = rot[i] ^ mask[i];
+        end
     end
 
     always_ff @(posedge clk or posedge rst) begin
+        `ifdef SIM
+          $display("%0t rst=%0b en=%0b lfsr=%b b0=%0b rot=%b mask=%b next=%b",
+           $time, rst, en, dewhiten_lfsr, b0, rot, mask, lfsr_next);
+           `endif
         if (rst) begin
             dewhiten_lfsr <= {1'b1, dewhiten_init};
         end else begin
-            dewhiten_lfsr <= (en) ? lfsr_next : dewhiten_lfsr;
+            dewhiten_lfsr <= (en) ? lfsr_next: dewhiten_lfsr;
+
         end
     end
 

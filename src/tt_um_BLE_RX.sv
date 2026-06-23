@@ -94,6 +94,9 @@ module tt_um_BLE_RX (
     logic reset_dewhiten_crc_debug;
 
     logic rx_buffer_0;
+    logic dewhitened_symbol;
+    logic [6:0] dewhiten_lfsr_copy;
+    logic [6:0] lfsr_next_copy;
     ble_cdr #(
         .SAMPLE_RATE(16),
         .DATA_WIDTH (DATA_WIDTH)
@@ -118,7 +121,9 @@ module tt_um_BLE_RX (
         // .packet_finished_copy(packet_finished_copy),
         // .dewhitened_copy(dewhitened_copy),
         // .crc_pass_copy(crc_pass_copy)
-        .dewhiten_lfsfr_copy(dewhiten_lfsfr_copy),
+        .dewhiten_lfsr_copy(dewhiten_lfsr_copy),
+        .lfsr_next_copy(lfsr_next_copy),
+        .dewhitened_symbol(dewhitened_symbol),
         .reset_dewhiten_crc_debug(reset_dewhiten_crc_debug),
         .rx_buffer_0(rx_buffer_0)
     );
@@ -132,7 +137,7 @@ module tt_um_BLE_RX (
             uo_out_r <= 8'h00;
         end else begin
             // uo_out_r <= {ena_sync, nextState_copy, rst, state_copy, preamble_detected, packet_detected, demod_symbol_clk, demod_symbol};
-            uo_out_r <= {dewhiten_lfsfr_copy[3:0], preamble_detected, packet_detected, demod_symbol_clk, demod_symbol};
+            uo_out_r <= { lfsr_next_copy[1], lfsr_next_copy[0], dewhiten_lfsr_copy[1], dewhiten_lfsr_copy[0], preamble_detected, packet_detected, demod_symbol_clk, demod_symbol};
         end
     end
     assign uo_out = uo_out_r;

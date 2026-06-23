@@ -1,0 +1,125 @@
+rm -f results.xml
+"make" -f Makefile results.xml
+make[1]: Entering directory '/home/eric/West_Lab/ttgf-BLE_Receiver/test'
+rm -f results.xml
+COCOTB_TEST_MODULES=test COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog \
+         /usr/bin/vvp -M /home/eric/ttsetup/venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   sim_build/rtl/sim.vvp  -none 
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at /home/eric/ttsetup/venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1770965534
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.0 from /home/eric/ttsetup/venv/lib/python3.12/site-packages/cocotb
+Traceback (most recent call last):
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/pygpi/entry.py", line 42, in load_entry
+    entry_func(argv)
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/cocotb/_init.py", line 102, in run_regression
+    _setup_regression_manager()
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/cocotb/_init.py", line 283, in _setup_regression_manager
+    cocotb._regression_manager.discover_tests(*modules)
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/cocotb/regression.py", line 190, in discover_tests
+    mod = import_module(module_name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/_pytest/assertion/rewrite.py", line 186, in exec_module
+    exec(co, module.__dict__)
+  File "/home/eric/West_Lab/ttgf-BLE_Receiver/test/test.py", line 15, in <module>
+    from phy.iq import createFSK
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/_pytest/assertion/rewrite.py", line 186, in exec_module
+    exec(co, module.__dict__)
+  File "/home/eric/West_Lab/ttgf-BLE_Receiver/test/Modules/phy/__init__.py", line 3, in <module>
+    from . import iq
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/_pytest/assertion/rewrite.py", line 186, in exec_module
+    exec(co, module.__dict__)
+  File "/home/eric/West_Lab/ttgf-BLE_Receiver/test/Modules/phy/iq.py", line 3, in <module>
+    from scipy import signal
+  File "<frozen importlib._bootstrap>", line 1412, in _handle_fromlist
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/scipy/__init__.py", line 131, in __getattr__
+    return _importlib.import_module(f'scipy.{name}')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/_pytest/assertion/rewrite.py", line 186, in exec_module
+    exec(co, module.__dict__)
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/scipy/signal/__init__.py", line 301, in <module>
+    from ._support_alternative_backends import *
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/_pytest/assertion/rewrite.py", line 186, in exec_module
+    exec(co, module.__dict__)
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/scipy/signal/_support_alternative_backends.py", line 6, in <module>
+    from ._signal_api import *   # noqa: F403
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/_pytest/assertion/rewrite.py", line 186, in exec_module
+    exec(co, module.__dict__)
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/scipy/signal/_signal_api.py", line 9, in <module>
+    from . import _sigtools, windows         # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/_pytest/assertion/rewrite.py", line 186, in exec_module
+    exec(co, module.__dict__)
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/scipy/signal/windows/__init__.py", line 42, in <module>
+    from ._windows import *
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/_pytest/assertion/rewrite.py", line 186, in exec_module
+    exec(co, module.__dict__)
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/scipy/signal/windows/_windows.py", line 8, in <module>
+    from scipy import linalg, special, fft as sp_fft
+  File "<frozen importlib._bootstrap>", line 1412, in _handle_fromlist
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/scipy/__init__.py", line 131, in __getattr__
+    return _importlib.import_module(f'scipy.{name}')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/_pytest/assertion/rewrite.py", line 186, in exec_module
+    exec(co, module.__dict__)
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/scipy/linalg/__init__.py", line 207, in <module>
+    from ._decomp_lu import *
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/_pytest/assertion/rewrite.py", line 174, in exec_module
+    co = _read_pyc(fn, pyc, state.trace)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/_pytest/assertion/rewrite.py", line 379, in _read_pyc
+    data = fp.read(16)
+           ^^^^^^^^^^^
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/cocotb/_init.py", line 117, in _sim_event
+    cocotb._regression_manager._fail_simulation(msg)
+  File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/cocotb/regression.py", line 895, in _fail_simulation
+    self._running_test.abort(self._sim_failure)
+    ^^^^^^^^^^^^^^^^^^
+AttributeError: 'RegressionManager' object has no attribute '_running_test'
+     0.00ns ERROR    gpi                                Passing event to upper layer failed
+make: *** [/home/eric/ttsetup/venv/lib/python3.12/site-packages/cocotb_tools/makefiles/Makefile.inc:17: sim] Interrupt

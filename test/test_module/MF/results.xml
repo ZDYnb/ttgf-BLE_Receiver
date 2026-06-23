@@ -1,0 +1,20 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1762971661" />
+    <testcase name="test_reset" classname="test_matched_filter" file="/home/eric/West_Lab/ttgf-BLE_Receiver/test/test_module/MF/test_matched_filter.py" lineno="175" time="0.002137422561645508" sim_time_ns="875.0" ratio_time="409371.5560513107" />
+    <testcase name="test_continuous_zeros" classname="test_matched_filter" file="/home/eric/West_Lab/ttgf-BLE_Receiver/test/test_module/MF/test_matched_filter.py" lineno="196" time="0.07033348083496094" sim_time_ns="34250.0" ratio_time="486965.8033898305" />
+    <testcase name="test_continuous_ones" classname="test_matched_filter" file="/home/eric/West_Lab/ttgf-BLE_Receiver/test/test_module/MF/test_matched_filter.py" lineno="220" time="0.12870097160339355" sim_time_ns="8040.0" ratio_time="62470.39085902288">
+      <failure error_type="AssertionError" error_msg="Expected 0 errors, got 1&#10;assert 1 == 0" />
+    </testcase>
+    <testcase name="test_alternating_bits" classname="test_matched_filter" file="/home/eric/West_Lab/ttgf-BLE_Receiver/test/test_module/MF/test_matched_filter.py" lineno="244" time="0.08293390274047852" sim_time_ns="6120.0" ratio_time="73793.70556274256">
+      <failure error_type="AssertionError" error_msg="Expected 0 errors, got 7&#10;assert 7 == 0" />
+    </testcase>
+    <testcase name="test_random_pattern" classname="test_matched_filter" file="/home/eric/West_Lab/ttgf-BLE_Receiver/test/test_module/MF/test_matched_filter.py" lineno="268" time="0.11101603507995605" sim_time_ns="7400.0" ratio_time="66657.037379063">
+      <failure error_type="AssertionError" error_msg="BER too high: 50.00%&#10;assert 0.5 &lt; 0.1" />
+    </testcase>
+    <testcase name="test_enable_control" classname="test_matched_filter" file="/home/eric/West_Lab/ttgf-BLE_Receiver/test/test_module/MF/test_matched_filter.py" lineno="297" time="0.008088827133178711" sim_time_ns="770.0" ratio_time="95193.03445633271" />
+    <testcase name="test_pipeline_latency" classname="test_matched_filter" file="/home/eric/West_Lab/ttgf-BLE_Receiver/test/test_module/MF/test_matched_filter.py" lineno="335" time="0.019171476364135742" sim_time_ns="1430.0" ratio_time="74589.9779880862">
+      <failure error_type="AssertionError" error_msg="Latency mismatch: measured 30, expected 1&#10;assert 29 &lt; 5&#10; +  where 29 = abs((30 - 1))" />
+    </testcase>
+  </testsuite>
+</testsuites>

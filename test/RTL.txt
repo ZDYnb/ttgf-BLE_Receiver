@@ -1,0 +1,64 @@
+rm -f results.xml
+"make" -f Makefile results.xml
+make[1]: Entering directory '/home/eric/West_Lab/ttgf-BLE_Receiver/test'
+rm -f results.xml
+COCOTB_TEST_MODULES=test COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog \
+         /usr/bin/vvp -M /home/eric/ttsetup/venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   sim_build/rtl/sim.vvp  -none 
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at /home/eric/ttsetup/venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1770975562
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.0 from /home/eric/ttsetup/venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test.test_debug_outputs (1/1)
+                                                            Test Debug - capture and display all outputs
+     0.00ns INFO     cocotb.tb                          ============================================================
+     0.00ns INFO     cocotb.tb                          TEST: Debug Output Capture
+     0.00ns INFO     cocotb.tb                          ============================================================
+  1812.50ns INFO     cocotb.tb                          Reset complete
+  1812.50ns INFO     cocotb.tb                          Packet: 01010101011010110111110110010001011100011111000100100011011100111100110000110001...
+  1812.50ns INFO     cocotb.tb                          Dewhitened: 0x010000000110100010011001010010011000110111010111111010110000100101000000100000001010000001100000100100001100101011000010101010101011001011001100101000001111111111111111010000000111110111110111000000100111000011100010 (len=216)
+Preamble: 0x55
+Access Address: 0x8e89bed6
+Header:
+	PDU Type: ADV_NONCONN_IND
+	Tx Address: Public
+	Rx Address: Public
+	Payload Length: 22 bytes
+Payload:
+	Advertiser Address: 0x90d7ebb19299
+	3 block(s)
+	Block 1:
+		Block Type: FLAGS
+		BR/EDR Not Supported
+		LE Limited Discoverable Mode
+	Block 2:
+		Block Type: COMPLETE_LOCAL_NAME
+		Name: SCUM3
+	Block 3:
+		Block Type: MANUFACTURER_SPECIFIC_DATA
+		Company ID: 0x02ff
+		Data: 0xbeef
+CRC: 0x0270e2
+	CRC Check Passed
+
+Decoded Packet: 0x20169992b1ebd79002010506095343554d3305ffff02beef
+  1812.50ns INFO     cocotb.tb                          Sending 4096 samples...
+  1937.00ns WARNING  ..debug_outputs.test_debug_outputs 'tb.user_project contains no child object named \\u_top/ps.rx_buffer[31]'
+                                                        Traceback (most recent call last):
+                                                          File "/home/eric/West_Lab/ttgf-BLE_Receiver/test/test.py", line 265, in test_debug_outputs
+                                                            bit = dut.user_project[rf'\u_top/ps.rx_buffer[{i}]'].value
+                                                                  ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/eric/ttsetup/venv/lib/python3.12/site-packages/cocotb/handle.py", line 490, in __getitem__
+                                                            raise KeyError(f"{self._path} contains no child object named {key}")
+                                                        KeyError: 'tb.user_project contains no child object named \\u_top/ps.rx_buffer[31]'
+  1937.00ns WARNING  cocotb.regression                  test.test_debug_outputs failed
+  1937.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test.test_debug_outputs        FAIL        1937.00           0.02     119398.73  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0               1937.00           0.02     103220.30  **
+                                                        **************************************************************************************
+VCD info: dumping is suppressed.
+make[1]: Leaving directory '/home/eric/West_Lab/ttgf-BLE_Receiver/test'

@@ -42,9 +42,11 @@ module ble_cdr #(
     // output logic crc_pass_copy
 
     // dewhitening LFSR state output for debugging
-    output logic [6:0] dewhiten_lfsfr_copy,
+    output logic [6:0] dewhiten_lfsr_copy,
+    output logic [6:0] lfsr_next_copy,
     output logic reset_dewhiten_crc_debug,
-    output logic rx_buffer_0
+    output logic rx_buffer_0,
+    output logic dewhitened_symbol
 );
 
     localparam MF_PIPELINE = 5;
@@ -145,7 +147,7 @@ module ble_cdr #(
 
 
     assign latched_acc_addr = 32'h6b7d9171;
-    assign latched_channel = 6'd37;
+    assign latched_channel = 6'b100101;
 
     // Keep the Flip-Flop ONLY for the signal that actually changes
     always_ff @(posedge clk or negedge resetn) begin
@@ -163,8 +165,8 @@ module ble_cdr #(
         .resetn(resetn),
         .en(en),
 
-        .symbol_in(demod_bit_aligned),
-
+        .symbol_in(demod_symbol),
+        .symbol_out_copy(dewhitened_symbol),
         .packet_detected(packet_detected_reg),
 
         .acc_addr(latched_acc_addr),
@@ -175,7 +177,8 @@ module ble_cdr #(
         // .packet_finished_copy(packet_finished_copy),
         // .dewhitened_copy(dewhitened_copy),
         // .crc_pass_copy(crc_pass_copy)
-        .dewhiten_lfsfr_copy(dewhiten_lfsfr_copy),
+        .dewhiten_lfsr_copy(dewhiten_lfsr_copy),
+        .lfsr_next_copy(lfsr_next_copy),
         .reset_dewhiten_crc(reset_dewhiten_crc_debug),
         .rx_buffer_0(rx_buffer_0)
     );
